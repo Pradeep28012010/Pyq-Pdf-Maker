@@ -587,8 +587,9 @@ router.get('/demo-data', (req, res) => {
   return res.status(404).json({ success: false, error: 'Demo data not available' });
 });
 
-// Mount router under BOTH /api and / to handle all Vercel rewrite behaviors
+// Mount router under /api, /.netlify/functions/api, and / to handle Vercel & Netlify rewrites
 app.use('/api', router);
+app.use('/.netlify/functions/api', router);
 app.use('/', router);
 
 module.exports = app;
