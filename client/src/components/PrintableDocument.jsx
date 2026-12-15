@@ -91,7 +91,7 @@ export default function PrintableDocument({
     : 'mt-4 pt-3 border-t-2 border-black';
 
   return (
-    <div id={id} className={`printable-document bg-white text-gray-900 mx-auto max-w-4xl p-6 md:p-8 print:p-0 print:max-w-none ${fontClass}`}>
+    <div id={id} className={`printable-document bg-white text-gray-900 mx-auto max-w-4xl p-4 md:p-6 print:p-0 print:m-0 print:max-w-none ${fontClass}`}>
       {/* -------------------- PART 1: QUESTIONS -------------------- */}
       {options.includeQuestions && (
         <section className="questions-section">
@@ -179,7 +179,7 @@ export default function PrintableDocument({
                   )}
 
                   <div
-                    className="question-card paper-saver-item pb-2.5 mb-2.5 border-b border-gray-200 print:border-gray-300 inline-block w-full"
+                    className="question-card paper-saver-item pb-2 mb-2 border-b border-gray-200 print:border-gray-300 block w-full"
                   >
                     {/* Question Title & Tags */}
                     <div className="paper-saver-header flex items-start gap-1.5 mb-1">
@@ -214,7 +214,7 @@ export default function PrintableDocument({
                           return (
                             <div
                               key={opt?.id || oIdx}
-                              className="flex items-start gap-1.5 text-gray-900"
+                              className="question-option flex items-start gap-1.5 text-gray-900"
                             >
                               <span className="font-bold text-gray-700 shrink-0">
                                 ({letter})
@@ -375,7 +375,7 @@ export default function PrintableDocument({
               return (
                 <div
                   key={q._id || idx}
-                  className="solution-card paper-saver-item pb-2.5 mb-2.5 border-b border-gray-300 print:border-gray-400 inline-block w-full"
+                  className="solution-card paper-saver-item pb-2 mb-2 border-b border-gray-300 print:border-gray-400 block w-full"
                 >
                   {/* Solution Card Header */}
                   <div className="paper-saver-header flex items-center justify-between bg-gray-100 border border-gray-300 px-2 py-0.5 rounded mb-1">
@@ -410,8 +410,8 @@ export default function PrintableDocument({
         </section>
       )}
 
-      {/* Footer */}
-      <footer className="mt-6 pt-2 border-t border-gray-200 text-center text-[9px] text-gray-400 flex items-center justify-between">
+      {/* Footer (hidden in print to prevent empty trailing overflow page) */}
+      <footer className="no-print mt-6 pt-2 border-t border-gray-200 text-center text-[9px] text-gray-400 flex items-center justify-between">
         <span>MARKS App Offline Worksheet • Study Hours Prep</span>
         <span>Paper-Saver Edition • Personal Offline Study</span>
       </footer>

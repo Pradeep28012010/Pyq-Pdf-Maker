@@ -221,24 +221,38 @@
     orphans: 2;
   }
 
-  /* Paper saver: allows text and derivation steps to flow naturally across pages */
+  /* Paper saver: block flow (NOT inline-block) so Chromium print never overlaps fragmented items */
   .paper-saver-item {
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-    display: inline-block;
-    width: 100%;
+    display: block !important;
+    width: 100% !important;
     max-width: 100% !important;
-    overflow: hidden !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
     box-sizing: border-box !important;
     overflow-wrap: break-word !important;
     word-break: break-word !important;
     margin-bottom: 6px !important;
   }
 
+  /* Keep each question (with its options/diagrams) intact so it never splits & overlaps the next question */
+  .question-card.paper-saver-item,
+  .question-option {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Long solutions can flow across pages/columns cleanly without overlapping */
+  .solution-card.paper-saver-item {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
   .math-rendered,
   .math-content {
+    display: block !important;
     max-width: 100% !important;
-    overflow: hidden !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
     box-sizing: border-box !important;
     overflow-wrap: break-word !important;
     word-break: break-word !important;
@@ -289,12 +303,21 @@
     white-space: normal !important;
   }
 
-  /* Question diagrams in print: scale to column width */
+  /* Question diagrams in print: scale to column width and never split mid-image */
   .print-newspaper-columns img,
   .math-rendered img {
     max-width: 100% !important;
+    max-height: 240px !important;
+    width: auto !important;
     height: auto !important;
     object-fit: contain;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .katex-display {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 }
 
